@@ -54,14 +54,16 @@ remove any listing and add its domain or account to the policy's block lists.
 
 ### Preview and enable
 
-The policy starts with `enabled: false` in `.github/directory/policy.json`.
-New and edited Issues therefore produce reports without writing listings.
+The `enabled` flag in `.github/directory/policy.json` controls automatic writing.
+With `false`, new and edited Issues produce reports without writing listings.
+With `true`, eligible new and edited Issues are processed automatically.
 Open **Actions → Tool intake → Run workflow**, leave **apply** unchecked, and
 download the `intake-report` artifact to preview all open recommendations.
 Reports identify each Issue and the reason it needs review. No Issue text is
 ever executed as code or shell commands; verification does not use an LLM.
 
-After reviewing the preview, set `enabled` to `true` via a reviewed commit.
+Before enabling automatic writing, review a preview and set `enabled` to `true`
+via a reviewed commit.
 New/edited Issues can then qualify automatically. To process existing Issues,
 run the workflow with **apply** checked. The workflow creates one PR per eligible
 Issue and merges only that exact commit after its own checks. Repository branch
