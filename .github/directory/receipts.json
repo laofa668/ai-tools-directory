@@ -13,5 +13,20 @@
     "approval_body_sha256": "9fcf4a00329f91f1ac0c6c62ec5c12e05ba3c187c3e50a9398942ee1252209de",
     "approval_updated_at": "2026-12-01T02:13:20Z",
     "review_source": "https://www.mangatranslate.com/ko/ai-manga-translator/"
+  },
+  {
+    "issue": 12,
+    "author": "BoNour",
+    "domain": "whizi.io",
+    "url": "https://whizi.io/",
+    "name": "Whizi",
+    "description": "Combines multiple AI chat models with document conversations and image generation.",
+    "category": "AI chat & interactive stories",
+    "relationship": "Owner or employee",
+    "accepted_at": "2026-12-01T02:14:03.324298+00:00",
+    "approved_by": "laofa668",
+    "approval_body_sha256": "52d4339548630d317ca874253fca5cf42de9d9ab46ac8fc46aacd2e22f4407e5",
+    "approval_updated_at": "2026-12-01T02:13:40Z",
+    "review_source": "https://whizi.io/"
   }
 ]

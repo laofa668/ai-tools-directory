@@ -96,6 +96,7 @@ A community-curated AI tools directory organized by task. Find tools for video, 
 | [WorldOS](https://worldos.cc) | Creates interactive AI worlds and characters. |
 | [ChatGBot](https://chatgbot.ai) | Chats with GPT, Claude and open-source models in one interface. |
 | [Whispy](https://whispy.ai) | Offers character chats and interactive romance stories. |
+| [Whizi](https://whizi.io/) | Combines multiple AI chat models with document conversations and image generation. |
 
 ### AI agents & workflows
 
