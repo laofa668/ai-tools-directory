@@ -1,0 +1,32 @@
+name: Intake tests
+
+on:
+  push:
+    paths:
+      - 'scripts/tool_intake.py'
+      - 'scripts/test_tool_intake.py'
+      - 'scripts/intake-requirements.txt'
+      - '.github/directory/**'
+      - '.github/workflows/*intake*.yml'
+  pull_request:
+    paths:
+      - 'scripts/tool_intake.py'
+      - 'scripts/test_tool_intake.py'
+      - 'scripts/intake-requirements.txt'
+      - '.github/directory/**'
+      - '.github/workflows/*intake*.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install -r scripts/intake-requirements.txt
+      - run: python -m unittest discover -s scripts -p 'test_*.py' -v
