@@ -1,6 +1,7 @@
 """Conservative, deterministic Issue-to-directory intake. Preview is the default."""
 
 import argparse
+import hashlib
 from datetime import datetime, timezone, timedelta
 import html
 from html.parser import HTMLParser
@@ -113,12 +114,17 @@ class Text(HTMLParser):
             self.parts.append(data)
 
 
+def public_addresses(host):
+    addresses = socket.getaddrinfo(host, 443, type=socket.SOCK_STREAM)
+    if not addresses or any(not ipaddress.ip_address(a[4][0]).is_global for a in addresses):
+        raise ValueError('Private, local or reserved destination blocked')
+    return addresses
+
+
 class PinnedHTTPS(http.client.HTTPSConnection):
     """Resolve once, reject all nonpublic answers, connect to the checked IP."""
     def connect(self):
-        addresses = socket.getaddrinfo(self.host, 443, type=socket.SOCK_STREAM)
-        if not addresses or any(not ipaddress.ip_address(a[4][0]).is_global for a in addresses):
-            raise ValueError('Private, local or reserved destination blocked')
+        addresses = public_addresses(self.host)
         sock = socket.create_connection((addresses[0][4][0], 443), timeout=8)
         try:
             self.sock = self._context.wrap_socket(sock, server_hostname=self.host)
@@ -162,14 +168,42 @@ def date(value):
     return datetime.fromisoformat(value.replace('Z', '+00:00'))
 
 
-def assess(issue, readme, receipts, policy, user, now, fetch=website_text):
+def approval_fields(event, issue, repo, reviewed, check_permission=api):
+    """Approval is bound to a trusted label event, not a user-editable label name."""
+    if (event.get('action') != 'labeled' or event.get('label', {}).get('name') != 'approved'
+            or event.get('repository', {}).get('full_name') != repo
+            or event.get('issue', {}).get('number') != issue['number']):
+        raise ValueError('Not a matching approved-label event')
+    snapshot = event['issue']
+    if (snapshot.get('body') != issue.get('body')
+            or 'approved' not in [label['name'] for label in issue.get('labels', [])]):
+        raise ValueError('Issue changed after approval; review and reapply the label')
+    actor = event.get('sender', {}).get('login', '')
+    if not re.fullmatch(r'[A-Za-z0-9-]{1,39}', actor):
+        raise ValueError('Invalid approval actor')
+    permission = check_permission(f'repos/{repo}/collaborators/{actor}/permission')
+    if permission.get('permission') not in ('admin', 'maintain', 'write'):
+        raise ValueError('Only maintainers with write access can approve listings')
+    curated = reviewed.get(str(issue['number']))
+    digest = hashlib.sha256((issue.get('body') or '').encode()).hexdigest()
+    if curated:
+        if curated['issue_body_sha256'] != digest:
+            raise ValueError('Reviewed description is stale; update its review before approval')
+        fields = curated['fields']
+    else:
+        fields = parse(issue.get('body', ''))
+    return fields, {'approved_by': actor, 'approval_body_sha256': digest,
+                    'approval_updated_at': issue.get('updated_at')}
+
+
+def assess(issue, readme, receipts, policy, user, now, fetch=website_text, approved=None):
     number = issue['number']
     login = issue['user']['login']
     if any(item['issue'] == number for item in receipts):
         raise ValueError('Already processed')
     if issue.get('pull_request') or issue.get('state', 'open') != 'open':
         raise ValueError('Not an open recommendation Issue')
-    fields = parse(issue.get('body', ''))
+    fields = approved[0] if approved else parse(issue.get('body', ''))
     name = fields['Tool name']
     description = fields['What can users do with it?']
     if login in policy['blocked_users']:
@@ -186,7 +220,7 @@ def assess(issue, readme, receipts, policy, user, now, fetch=website_text):
             raise ValueError('Domain already listed (including language pages and subpaths)')
     if fields['Category'] not in CATEGORIES:
         raise ValueError('Unknown category requires manual review')
-    if fields['Your relationship to this tool'] not in ('Owner or employee', 'User', 'No relationship'):
+    if not approved and fields['Your relationship to this tool'] not in ('Owner or employee', 'User', 'No relationship'):
         raise ValueError('Paid promotion or unrecognized disclosure requires manual review')
     if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9 .&+\-]{1,79}', name):
         raise ValueError('Product name requires manual editing')
@@ -196,7 +230,7 @@ def assess(issue, readme, receipts, policy, user, now, fetch=website_text):
         raise ValueError('Promotional wording or unsupported numbers require editing')
     if len(re.findall(r'[.!?](?:\s|$)', description)) > 1:
         raise ValueError('Use one factual sentence')
-    if not user.get('created_at') or now - date(user['created_at']) < timedelta(days=policy['minimum_account_days']):
+    if not approved and (not user.get('created_at') or now - date(user['created_at']) < timedelta(days=policy['minimum_account_days'])):
         raise ValueError('Account is too new for automatic inclusion')
     recent = [r for r in receipts if r['author'] == login and
               now - date(r['accepted_at']) < timedelta(days=policy['per_account_days'])]
@@ -204,6 +238,16 @@ def assess(issue, readme, receipts, policy, user, now, fetch=website_text):
         raise ValueError('Submitter has reached the rolling account limit')
     if sum(date(r['accepted_at']).date() == now.date() for r in receipts) >= policy['daily_limit']:
         raise ValueError('Daily directory limit reached')
+    item = {'issue': number, 'author': login, 'domain': host, 'url': url,
+            'name': name, 'description': description.rstrip('.') + '.',
+            'category': fields['Category'], 'relationship': fields['Your relationship to this tool'],
+            'accepted_at': now.isoformat()}
+    if approved:
+        # The maintainer reviewed the official source. Keep mandatory syntax,
+        # duplicate, blocked-domain/user, account-frequency and daily checks above.
+        for checked_url in {url, source}:
+            public_addresses(urlsplit(checked_url).hostname)
+        return {**item, **approved[1], 'review_source': source}
     text = fetch(url).lower()
     if source != url:
         text += ' ' + fetch(source).lower()
@@ -215,10 +259,7 @@ def assess(issue, readme, receipts, policy, user, now, fetch=website_text):
     }
     if name.lower() not in text or len(words) < 3 or sum(w in text for w in words) / len(words) < .7:
         raise ValueError('Official page does not sufficiently support name and description')
-    return {'issue': number, 'author': login, 'domain': host, 'url': url,
-            'name': name, 'description': description.rstrip('.') + '.',
-            'category': fields['Category'], 'relationship': fields['Your relationship to this tool'],
-            'accepted_at': now.isoformat()}
+    return item
 
 
 def insert(readme, item):
@@ -238,6 +279,8 @@ def run(args):
     receipts = json.loads((ROOT / '.github/directory/receipts.json').read_text())
     readme = (ROOT / 'README.md').read_text()
     now = datetime.now(timezone.utc)
+    approval_event = json.loads(Path(args.approval_event).read_text()) if getattr(args, 'approval_event', None) else None
+    reviewed = json.loads((ROOT / '.github/directory/reviewed-entries.json').read_text()) if approval_event else {}
     if args.apply and not policy['enabled']:
         raise ValueError('Automatic writing is disabled by policy')
     issues = json.loads(Path(args.fixtures).read_text()) if args.fixtures else (
@@ -258,9 +301,11 @@ def run(args):
             continue
         try:
             # Parse before requesting submitter data; malformed submissions need no network access.
-            parse(issue.get('body', ''))
-            user = api(f'users/{issue["user"]["login"]}')
-            item = assess(issue, readme, receipts, policy, user, now)
+            approved = approval_fields(approval_event, issue, args.repo, reviewed) if approval_event else None
+            if not approved:
+                parse(issue.get('body', ''))
+            user = {} if approved else api(f'users/{issue["user"]["login"]}')
+            item = assess(issue, readme, receipts, policy, user, now, approved=approved)
             proposed = insert(readme, item)
         except (ValueError, OSError, http.client.HTTPException, subprocess.CalledProcessError) as error:
             report.append({'issue': number, 'status': 'needs_review', 'reason': str(error)[:400]})
@@ -283,11 +328,14 @@ def run(args):
             subprocess.run(['git', 'push', 'origin', branch], cwd=ROOT, check=True)
             pr = api(f'repos/{args.repo}/pulls', 'POST', {
                 'title': f'Include tool from issue #{number}', 'head': branch, 'base': args.base,
-                'body': f'Automated intake; structural, policy and official-page checks passed.\n\nCloses #{number}'})
+                'body': (f'Maintainer-approved intake by {item["approved_by"]}; mandatory safety and quota checks passed.'
+                         if approved else 'Automated intake; structural, policy and official-page checks passed.')
+                        + f'\n\nCloses #{number}'})
             # Check the exact branch head. No reliance on recursively triggered PR workflows.
             sha = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
             latest = api(f'repos/{args.repo}/issues/{number}')
-            if latest['state'] != 'open' or latest['updated_at'] != issue['updated_at']:
+            if (latest['state'] != 'open' or latest.get('body') != issue.get('body')
+                    or (approved and 'approved' not in [label['name'] for label in latest.get('labels', [])])):
                 raise ValueError('Issue changed during intake; PR requires manual review')
             merged = api(f'repos/{args.repo}/pulls/{pr["number"]}/merge', 'PUT', {
                 'sha': sha, 'merge_method': 'squash'})
@@ -314,6 +362,7 @@ if __name__ == '__main__':
     parser.add_argument('--base', default='main')
     parser.add_argument('--issue', type=int)
     parser.add_argument('--fixtures')
+    parser.add_argument('--approval-event', help='Trusted GitHub approved-label webhook file')
     parser.add_argument('--report', default='intake-report.json')
     parser.add_argument('--apply', action='store_true')
     run(parser.parse_args())

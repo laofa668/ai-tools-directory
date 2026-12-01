@@ -95,3 +95,33 @@ gh auth status
 The local command above is read-only. Add `--issue NUMBER` to preview one Issue.
 Only `--apply`, combined with the enabled policy, permits repository writes.
 Keep all runtime artifacts outside tracked files or in ignored intake-report.json.
+
+### Approve a recommendation that needs review
+
+1. Review the linked official product page and the intended neutral description.
+2. Open the Issue, use the gear next to **Labels**, and select **approved**.
+3. Open **Actions → Tool intake** to see the result in the run summary. A successful
+   merge adds the listing and closes the Issue. A failed check leaves it open.
+
+Only a person with repository write/maintain/admin access can grant approval.
+The label event is verified against GitHub's collaborator permissions and the
+current Issue body. Merely retaining an old label while editing the submission
+does not grant approval to new contents. Remove and reapply the label after review.
+
+For the ten recommendations reviewed during initial setup, neutral descriptions
+are stored in `.github/directory/reviewed-entries.json`, bound to each original
+Issue body's SHA-256. This includes corrected System One API and Artgen copy.
+These records are prepared descriptions, not approvals: the maintainer must still
+apply the label. If a submission changes, update its reviewed record before
+approving it. For new recommendations without a prepared record, the Issue must
+use the standard form with a short neutral English description.
+
+Maintainer approval replaces the automated account-age, relationship-type and
+website text-overlap decisions. It retains URL syntax and public-DNS checks,
+block lists, domain deduplication, plain-text/advertising checks, the rolling
+account-frequency limit, and the three-listings-per-UTC-day limit. Approval is
+recorded with the approver and body digest in the listing receipt. If a quota is
+reached, wait until it resets and remove/reapply **approved** to retry. There is no
+scheduled automatic retry, and a label alone does not guarantee inclusion.
+
+The automated agent never applies **approved** on behalf of the maintainer.

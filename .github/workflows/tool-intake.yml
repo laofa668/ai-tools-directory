@@ -2,7 +2,7 @@ name: Tool intake
 
 on:
   issues:
-    types: [opened, edited, reopened]
+    types: [opened, edited, reopened, labeled]
   workflow_dispatch:
     inputs:
       apply:
@@ -19,6 +19,7 @@ concurrency:
 
 jobs:
   intake:
+    if: github.event.action != 'labeled' || github.event.label.name == 'approved'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -45,10 +46,14 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
           APPLY: ${{ inputs.apply }}
+          ISSUE_ACTION: ${{ github.event.action }}
         run: |
           args=(--repo "$REPO")
           if [[ "$EVENT_NAME" == issues ]]; then
             args+=(--issue "$ISSUE_NUMBER")
+            if [[ "$ISSUE_ACTION" == labeled ]]; then
+              args+=(--approval-event "$GITHUB_EVENT_PATH")
+            fi
           fi
           enabled=$(python -c 'import json; print(str(json.load(open(".github/directory/policy.json"))["enabled"]).lower())')
           if [[ "$enabled" == true && ( "$EVENT_NAME" == issues || "$APPLY" == true ) ]]; then
@@ -62,3 +67,17 @@ jobs:
           name: intake-report
           path: intake-report.json
           if-no-files-found: ignore
+      - name: Show result in run summary
+        if: always()
+        run: |
+          python - <<'PY'
+          import html, json, os
+          from pathlib import Path
+          report = Path('intake-report.json')
+          if report.exists():
+              with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as output:
+                  output.write('## Tool intake result\n\n')
+                  for item in json.loads(report.read_text()):
+                      reason = html.escape(item.get('reason', '')).replace('\n', ' ')
+                      output.write(f'- Issue #{item["issue"]}: **{item["status"]}** {reason}\n')
+          PY

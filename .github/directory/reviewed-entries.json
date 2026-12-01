@@ -1,0 +1,122 @@
+{
+  "12": {
+    "issue_body_sha256": "52d4339548630d317ca874253fca5cf42de9d9ab46ac8fc46aacd2e22f4407e5",
+    "review_basis": "Official website or official store page reviewed; no paid or installed functional test. Approval label still required.",
+    "fields": {
+      "Tool name": "Whizi",
+      "Official website": "https://whizi.io/",
+      "Category": "AI chat & interactive stories",
+      "What can users do with it?": "Combines multiple AI chat models with document conversations and image generation.",
+      "Source for the description": "https://whizi.io/",
+      "Your relationship to this tool": "Owner or employee"
+    }
+  },
+  "10": {
+    "issue_body_sha256": "fa863a5625318514c13277f02513abebc8a17a7ab23a799a4fa07a11b0562cc4",
+    "review_basis": "Official website or official store page reviewed; no paid or installed functional test. Approval label still required.",
+    "fields": {
+      "Tool name": "ChatSequel",
+      "Official website": "https://chromewebstore.google.com/detail/cdkihfdcmchokmfbpeglffiiknmmjdcj",
+      "Category": "Productivity & education",
+      "What can users do with it?": "Sends timed follow-up messages and prepares conversation handoff summaries for ChatGPT.",
+      "Source for the description": "https://chromewebstore.google.com/detail/cdkihfdcmchokmfbpeglffiiknmmjdcj",
+      "Your relationship to this tool": "Owner or employee"
+    }
+  },
+  "9": {
+    "issue_body_sha256": "aede6ac8c8d6667dfcbec2c812d2a58b80ba97969b28815485acfbb8178d825e",
+    "review_basis": "Official website or official store page reviewed; no paid or installed functional test. Approval label still required.",
+    "fields": {
+      "Tool name": "Reletter",
+      "Official website": "https://aiedittextinimage.com/",
+      "Category": "Image & design",
+      "What can users do with it?": "Edits text in screenshots, menus and product photos with OCR and AI redraw options.",
+      "Source for the description": "https://aiedittextinimage.com/",
+      "Your relationship to this tool": "Owner or employee"
+    }
+  },
+  "8": {
+    "issue_body_sha256": "fa0af998ed0e9a1936988e9ee8ff9d930c26f5d23481c34fc7c33722f7179541",
+    "review_basis": "Official website or official store page reviewed; no paid or installed functional test. Approval label still required.",
+    "fields": {
+      "Tool name": "Orkas",
+      "Official website": "https://orkas.ai/agents/commander/",
+      "Category": "AI agents & workflows",
+      "What can users do with it?": "Coordinates specialist AI agents to plan and complete multi-step tasks.",
+      "Source for the description": "https://orkas.ai/agents/commander/",
+      "Your relationship to this tool": "Affiliate or paid promoter; disclosed"
+    }
+  },
+  "6": {
+    "issue_body_sha256": "e820109c32477850f3e71821c7786674c4d6187237c536c65f6d4de78bffc786",
+    "review_basis": "Official website or official store page reviewed; no paid or installed functional test. Approval label still required.",
+    "fields": {
+      "Tool name": "ReelAI",
+      "Official website": "https://tryreelai.com/",
+      "Category": "Video creation",
+      "What can users do with it?": "Creates short AI videos from photos or text using preset effects.",
+      "Source for the description": "https://tryreelai.com/",
+      "Your relationship to this tool": "Product-affiliated submission; disclosed"
+    }
+  },
+  "5": {
+    "issue_body_sha256": "e7a83f7a3e80ab3b71a87ffa82041a79584f846907c3488fdc89fb8db571afe2",
+    "review_basis": "Official website or official store page reviewed; no paid or installed functional test. Approval label still required.",
+    "fields": {
+      "Tool name": "agent-qa",
+      "Official website": "https://vostride.com/docs/agent-qa",
+      "Category": "AI agents & workflows",
+      "What can users do with it?": "Tests web and mobile apps using natural-language instructions and recorded run evidence.",
+      "Source for the description": "https://vostride.com/docs/agent-qa",
+      "Your relationship to this tool": "Owner or employee"
+    }
+  },
+  "4": {
+    "issue_body_sha256": "cfeb7ae35af7aa8b715d2fb4cd050df470880eda01d597846cb86a51e7dff85a",
+    "review_basis": "Official website or official store page reviewed; no paid or installed functional test. Approval label still required.",
+    "fields": {
+      "Tool name": "System One API",
+      "Official website": "https://system-one.dev/en/api",
+      "Category": "AI agents & workflows",
+      "What can users do with it?": "Provides AI classification, scoring and structured decision APIs.",
+      "Source for the description": "https://system-one.dev/en/api",
+      "Your relationship to this tool": "Not disclosed in original submission; requires maintainer approval"
+    }
+  },
+  "3": {
+    "issue_body_sha256": "e954a9b9e189469148b2d211215a6f2a94b8835de50eeb229e60f82c613aa3e6",
+    "review_basis": "Official website or official store page reviewed; no paid or installed functional test. Approval label still required.",
+    "fields": {
+      "Tool name": "Artgen",
+      "Official website": "https://artgen.net/en/tools/image-to-pixel-art",
+      "Category": "Image & design",
+      "What can users do with it?": "Offers AI image generation alongside fixed-effect photo conversion tools.",
+      "Source for the description": "https://artgen.net/en/tools/image-to-pixel-art",
+      "Your relationship to this tool": "Not disclosed in original submission; requires maintainer approval"
+    }
+  },
+  "2": {
+    "issue_body_sha256": "f1848028d2f50c2a6be538ab9b158d8a2fa521b6ce231661628c520c1437064a",
+    "review_basis": "Official website or official store page reviewed; no paid or installed functional test. Approval label still required.",
+    "fields": {
+      "Tool name": "BlueDoAI",
+      "Official website": "https://www.bluedoai.com/tools/",
+      "Category": "AI agents & workflows",
+      "What can users do with it?": "Provides a Windows desktop assistant for multi-step tasks with configurable AI models.",
+      "Source for the description": "https://www.bluedoai.com/tools/",
+      "Your relationship to this tool": "Owner or employee"
+    }
+  },
+  "1": {
+    "issue_body_sha256": "9fcf4a00329f91f1ac0c6c62ec5c12e05ba3c187c3e50a9398942ee1252209de",
+    "review_basis": "Official website or official store page reviewed; no paid or installed functional test. Approval label still required.",
+    "fields": {
+      "Tool name": "MangaTranslate",
+      "Official website": "https://www.mangatranslate.com/ko/ai-manga-translator/",
+      "Category": "Image & design",
+      "What can users do with it?": "Recognizes and translates text in manga images to produce translated image pages.",
+      "Source for the description": "https://www.mangatranslate.com/ko/ai-manga-translator/",
+      "Your relationship to this tool": "Owner or employee"
+    }
+  }
+}
