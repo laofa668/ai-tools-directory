@@ -1,0 +1,11 @@
+{
+  "preview_run": "https://github.com/laofa668/ai-tools-directory/actions/runs/46557560120",
+  "preview_source": "b9f375828d31b0a34907967de7140eac21539961",
+  "preview_open_recommendations": 10,
+  "preview_eligible": 0,
+  "preview_manual_review": 10,
+  "existing_issues_changed": false,
+  "unit_tests_passed": 17,
+  "activation_scope": "Future new, edited and reopened Issues; historical batches require manual dispatch with apply=true",
+  "limitation": "Website text overlap is a heuristic, not independent verification of product quality or all factual claims"
+}
