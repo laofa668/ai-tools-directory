@@ -1,1 +1,17 @@
-[]
+[
+  {
+    "issue": 1,
+    "author": "maravillasmontell531",
+    "domain": "mangatranslate.com",
+    "url": "https://www.mangatranslate.com/ko/ai-manga-translator/",
+    "name": "MangaTranslate",
+    "description": "Recognizes and translates text in manga images to produce translated image pages.",
+    "category": "Image & design",
+    "relationship": "Owner or employee",
+    "accepted_at": "2026-12-01T02:13:41.627157+00:00",
+    "approved_by": "laofa668",
+    "approval_body_sha256": "9fcf4a00329f91f1ac0c6c62ec5c12e05ba3c187c3e50a9398942ee1252209de",
+    "approval_updated_at": "2026-12-01T02:13:20Z",
+    "review_source": "https://www.mangatranslate.com/ko/ai-manga-translator/"
+  }
+]
