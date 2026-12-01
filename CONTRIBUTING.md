@@ -72,11 +72,12 @@ waiting. An edited Issue during processing also leaves its PR for manual review.
 
 Enable **Settings → Actions → General → Workflow permissions → Allow GitHub
 Actions to create and approve pull requests**. The workflow requests contents and
-pull-request write permissions, but never approves its own PR. It does not need
+pull-request and Issue write permissions, but never approves its own PR. It does not need
 a personal access token or the repository's Allow auto-merge feature. All checks
 are run in the originating workflow instead of relying on bot-triggered PR CI.
 
-Merged PRs close their source Issue using `Closes #N`. No automated comments
+After a successful merge, the workflow explicitly closes its source Issue. It
+also reconciles previously merged receipts whose Issue was left open. No automated comments
 are posted. `.github/directory/receipts.json` records the source, submitter,
 disclosed relationship and inclusion time for deduplication, quotas and removal.
 If a branch or PR already exists, resolve it manually before retrying that Issue.
@@ -121,7 +122,14 @@ website text-overlap decisions. It retains URL syntax and public-DNS checks,
 block lists, domain deduplication, plain-text/advertising checks, the rolling
 account-frequency limit, and the three-listings-per-UTC-day limit. Approval is
 recorded with the approver and body digest in the listing receipt. If a quota is
-reached, wait until it resets and remove/reapply **approved** to retry. There is no
-scheduled automatic retry, and a label alone does not guarantee inclusion.
+reached, keep **approved** selected: remaining approvals are retried daily at
+00:20 UTC (08:20 Asia/Shanghai), subject to GitHub scheduling delays. The workflow
+also reconciles all approvals after an Issue-triggered run, so bulk labeling does
+not lose approvals when GitHub replaces a pending concurrency run. Manual
+**Run workflow → approved_queue=true → apply=true** drains the same queue.
+Authorization is recovered from the durable Issue label-event history and the
+actor's current write permission. Queued standard forms must not have been
+edited since the approval; curated entries must match their reviewed body hash.
+A label alone does not guarantee inclusion: hard checks and quotas still apply.
 
 The automated agent never applies **approved** on behalf of the maintainer.
