@@ -1,3 +1,5 @@
+import argparse
+import hashlib
 from datetime import datetime, timezone
 import json
 from pathlib import Path
@@ -189,7 +191,7 @@ class IntakeTests(unittest.TestCase):
                 if path.endswith('/pulls'):
                     return {'number': 7, 'html_url': 'https://github.com/owner/repo/pull/7'}
                 if '/issues/' in path:
-                    return dict(issue, state='open', updated_at='2026-12-01T00:00:00Z')
+                    return dict(issue, state='open', body=BODY + 'changed', updated_at='2026-12-01T00:00:00Z')
                 self.fail('Unexpected API write: ' + path)
             with patch.object(intake, 'ROOT', root), patch.object(intake, 'api', side_effect=api), \
                  patch.object(intake, 'assess', return_value=item), patch('subprocess.run'), \
@@ -198,7 +200,79 @@ class IntakeTests(unittest.TestCase):
                 intake.run(args)
             self.assertFalse(any('/merge' in path for path, method in calls))
 
+    def approval_event(self):
+        issue = dict(self.issue, updated_at='2026-12-01T00:00:00Z', labels=[{'name': 'approved'}])
+        event = {'action': 'labeled', 'label': {'name': 'approved'},
+                 'repository': {'full_name': 'owner/repo'}, 'issue': issue,
+                 'sender': {'login': 'maintainer'}}
+        return event, issue
+
+    def test_only_writer_can_approve(self):
+        event, issue = self.approval_event()
+        for permission in ['read', 'triage', 'none']:
+            with self.subTest(permission=permission), self.assertRaisesRegex(ValueError, 'Only maintainers'):
+                intake.approval_fields(event, issue, 'owner/repo', {},
+                                       check_permission=lambda path: {'permission': permission})
+        fields, receipt = intake.approval_fields(event, issue, 'owner/repo', {},
+                                                check_permission=lambda path: {'permission': 'write'})
+        self.assertEqual(receipt['approved_by'], 'maintainer')
+        self.assertEqual(fields['Tool name'], 'Example AI')
+
+    def test_approval_cannot_be_replayed_on_changed_issue_or_other_repo(self):
+        event, issue = self.approval_event()
+        for changed in [dict(issue, body=BODY + 'changed'), dict(issue, labels=[])]:
+            with self.assertRaisesRegex(ValueError, 'changed after approval'):
+                intake.approval_fields(event, changed, 'owner/repo', {})
+        # Comments or cross-references may update the timestamp without changing approved content.
+        intake.approval_fields(event, dict(issue, updated_at='2026-12-02T00:00:00Z'),
+                               'owner/repo', {}, check_permission=lambda path: {'permission': 'write'})
+        with self.assertRaisesRegex(ValueError, 'matching approved-label event'):
+            intake.approval_fields(event, issue, 'someone/else', {})
+
+    def test_curated_description_is_bound_to_original_body(self):
+        event, issue = self.approval_event()
+        fields = intake.parse(BODY)
+        fields['Tool name'] = 'Corrected name'
+        curated = {'20': {'issue_body_sha256': hashlib.sha256(BODY.encode()).hexdigest(), 'fields': fields}}
+        accepted, receipt = intake.approval_fields(event, issue, 'owner/repo', curated,
+                                                  check_permission=lambda path: {'permission': 'admin'})
+        self.assertEqual(accepted['Tool name'], 'Corrected name')
+        curated['20']['issue_body_sha256'] = 'outdated'
+        with self.assertRaisesRegex(ValueError, 'stale'):
+            intake.approval_fields(event, issue, 'owner/repo', curated,
+                                   check_permission=lambda path: {'permission': 'admin'})
+
+    def test_manual_approval_overrides_age_and_heuristic_not_hard_checks(self):
+        fields = intake.parse(BODY)
+        fields['Your relationship to this tool'] = 'Affiliate or paid promoter; disclosed'
+        approved = (fields, {'approved_by': 'maintainer'})
+        self.user = {}
+        def assess():
+            return intake.assess(self.issue, self.readme, [], self.policy, self.user,
+                                 NOW, approved=approved, fetch=lambda url: self.fail('No heuristic fetch'))
+        with patch.object(intake, 'public_addresses'):
+            self.assertEqual(assess()['approved_by'], 'maintainer')
+            self.policy['blocked_domains'] = ['example.com']
+            with self.assertRaisesRegex(ValueError, 'blocked'):
+                assess()
+            self.policy['blocked_domains'] = []
+            fields['Official website'] = 'https://example.com/?ref=code'
+            with self.assertRaisesRegex(ValueError, 'tracking'):
+                assess()
+            fields['Official website'] = 'https://example.com/'
+            self.policy['daily_limit'] = 0
+            with self.assertRaisesRegex(ValueError, 'Daily directory limit'):
+                assess()
+
+    def test_manual_approval_keeps_account_frequency_and_public_ip_checks(self):
+        approved = (intake.parse(BODY), {'approved_by': 'maintainer'})
+        recent = [{'issue': 99, 'author': 'alice', 'accepted_at': NOW.isoformat()}]
+        with self.assertRaisesRegex(ValueError, 'account limit'):
+            intake.assess(self.issue, self.readme, recent, self.policy, {}, NOW, approved=approved)
+        with patch.object(intake, 'public_addresses', side_effect=ValueError('Private destination')):
+            with self.assertRaisesRegex(ValueError, 'Private destination'):
+                intake.assess(self.issue, self.readme, [], self.policy, {}, NOW, approved=approved)
+
 
 if __name__ == '__main__':
     unittest.main()
-import argparse
