@@ -28,5 +28,22 @@
     "approval_body_sha256": "52d4339548630d317ca874253fca5cf42de9d9ab46ac8fc46aacd2e22f4407e5",
     "approval_updated_at": "2026-12-01T02:13:40Z",
     "review_source": "https://whizi.io/"
+  },
+  {
+    "issue": 2,
+    "author": "ffawei",
+    "domain": "bluedoai.com",
+    "url": "https://www.bluedoai.com/tools/",
+    "name": "BlueDoAI",
+    "description": "Provides a Windows desktop assistant for multi-step tasks with configurable AI models.",
+    "category": "AI agents & workflows",
+    "relationship": "Owner or employee",
+    "accepted_at": "2026-12-01T02:17:27.404489+00:00",
+    "approved_by": "laofa668",
+    "approval_body_sha256": "f1848028d2f50c2a6be538ab9b158d8a2fa521b6ce231661628c520c1437064a",
+    "approval_updated_at": "2026-12-01T02:13:23Z",
+    "approval_label_at": "2026-12-01T02:13:23Z",
+    "approval_source": "label-history",
+    "review_source": "https://www.bluedoai.com/tools/"
   }
 ]
