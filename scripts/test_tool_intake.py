@@ -273,6 +273,58 @@ class IntakeTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'Private destination'):
                 intake.assess(self.issue, self.readme, [], self.policy, {}, NOW, approved=approved)
 
+    def test_queue_recovers_approval_without_original_workflow(self):
+        event, issue = self.approval_event()
+        history = [{'event': 'labeled', 'label': {'name': 'approved'},
+                    'actor': {'login': 'maintainer'}, 'created_at': '2026-12-01T00:00:00Z'}]
+        with patch.object(intake, 'api', return_value={'permission': 'write'}):
+            fields, receipt = intake.queued_approval(issue, 'owner/repo', {}, history=history,
+                                                     last_edit='2026-11-01T00:00:00Z')
+        self.assertEqual(fields['Tool name'], 'Example AI')
+        self.assertEqual(receipt['approval_source'], 'label-history')
+        self.assertEqual(receipt['approved_by'], 'maintainer')
+
+    def test_queue_rejects_revoked_or_missing_approval(self):
+        event, issue = self.approval_event()
+        revoked = [{'event': 'unlabeled', 'label': {'name': 'approved'}}]
+        for history in [[], revoked]:
+            with self.assertRaisesRegex(ValueError, 'No active'):
+                intake.queued_approval(issue, 'owner/repo', {}, history=history, last_edit='')
+
+    def test_queue_rejects_body_edited_after_approval(self):
+        event, issue = self.approval_event()
+        history = [{'event': 'labeled', 'label': {'name': 'approved'},
+                    'actor': {'login': 'maintainer'}, 'created_at': '2026-12-01T00:00:00Z'}]
+        with self.assertRaisesRegex(ValueError, 'edited at or after'):
+            intake.queued_approval(issue, 'owner/repo', {}, history=history,
+                                   last_edit='2026-12-01T00:00:01Z')
+        with patch.object(intake, 'api', return_value={'permission': 'read'}):
+            with self.assertRaisesRegex(ValueError, 'Only maintainers'):
+                intake.queued_approval(issue, 'owner/repo', {}, history=history, last_edit='')
+
+    def test_queue_curated_copy_still_requires_original_hash(self):
+        event, issue = self.approval_event()
+        history = [{'event': 'labeled', 'label': {'name': 'approved'},
+                    'actor': {'login': 'maintainer'}, 'created_at': '2026-12-01T00:00:00Z'}]
+        reviewed = {'20': {'issue_body_sha256': 'stale', 'fields': intake.parse(BODY)}}
+        with patch.object(intake, 'api', return_value={'permission': 'admin'}):
+            with self.assertRaisesRegex(ValueError, 'stale'):
+                intake.queued_approval(issue, 'owner/repo', reviewed, history=history)
+
+    def test_close_requires_an_existing_listing_and_is_repeatable(self):
+        item = self.assess()
+        readme = intake.insert(self.readme, item)
+        with patch.object(intake, 'api') as api:
+            with self.assertRaisesRegex(ValueError, 'listing is absent'):
+                intake.close_listed_issue('owner/repo', self.issue, self.readme, item)
+            api.assert_not_called()
+            intake.close_listed_issue('owner/repo', self.issue, readme, item)
+            api.assert_called_once_with('repos/owner/repo/issues/20', 'PATCH',
+                                        {'state': 'closed', 'state_reason': 'completed'})
+            api.reset_mock()
+            intake.close_listed_issue('owner/repo', dict(self.issue, state='closed'), readme, item)
+            api.assert_not_called()
+
 
 if __name__ == '__main__':
     unittest.main()

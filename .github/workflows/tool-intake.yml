@@ -3,12 +3,18 @@ name: Tool intake
 on:
   issues:
     types: [opened, edited, reopened, labeled]
+  schedule:
+    - cron: '20 0 * * *'
   workflow_dispatch:
     inputs:
       apply:
         description: Write eligible entries (leave false to preview all open Issues)
         type: boolean
         default: false
+      approved_queue:
+        description: Process the queue of maintainer-approved Issues
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -25,7 +31,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
-      issues: read
+      issues: write
     steps:
       - uses: actions/checkout@v7
         with:
@@ -47,6 +53,7 @@ jobs:
           ISSUE_NUMBER: ${{ github.event.issue.number }}
           APPLY: ${{ inputs.apply }}
           ISSUE_ACTION: ${{ github.event.action }}
+          APPROVED_QUEUE: ${{ inputs.approved_queue }}
         run: |
           args=(--repo "$REPO")
           if [[ "$EVENT_NAME" == issues ]]; then
@@ -55,17 +62,27 @@ jobs:
               args+=(--approval-event "$GITHUB_EVENT_PATH")
             fi
           fi
+          if [[ "$EVENT_NAME" == schedule || ( "$EVENT_NAME" == workflow_dispatch && "$APPROVED_QUEUE" == true ) ]]; then
+            args+=(--approved-queue)
+          fi
           enabled=$(python -c 'import json; print(str(json.load(open(".github/directory/policy.json"))["enabled"]).lower())')
-          if [[ "$enabled" == true && ( "$EVENT_NAME" == issues || "$APPLY" == true ) ]]; then
+          if [[ "$enabled" == true && ( "$EVENT_NAME" == issues || "$EVENT_NAME" == schedule || "$APPLY" == true ) ]]; then
             args+=(--apply)
           fi
           python scripts/tool_intake.py "${args[@]}"
+          # GitHub retains only one pending concurrency run. Reconcile every
+          # active approval so replacing a pending label-event run cannot lose it.
+          if [[ "$enabled" == true && "$EVENT_NAME" == issues ]]; then
+            python scripts/tool_intake.py --repo "$REPO" --approved-queue --apply --report approved-queue-report.json
+          fi
       - name: Save review report
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: intake-report
-          path: intake-report.json
+          path: |
+            intake-report.json
+            approved-queue-report.json
           if-no-files-found: ignore
       - name: Show result in run summary
         if: always()
@@ -73,9 +90,10 @@ jobs:
           python - <<'PY'
           import html, json, os
           from pathlib import Path
-          report = Path('intake-report.json')
-          if report.exists():
-              with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as output:
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as output:
+              for report in [Path('intake-report.json'), Path('approved-queue-report.json')]:
+                  if not report.exists():
+                      continue
                   output.write('## Tool intake result\n\n')
                   for item in json.loads(report.read_text()):
                       reason = html.escape(item.get('reason', '')).replace('\n', ' ')

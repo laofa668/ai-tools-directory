@@ -196,6 +196,31 @@ def approval_fields(event, issue, repo, reviewed, check_permission=api):
                     'approval_updated_at': issue.get('updated_at')}
 
 
+def queued_approval(issue, repo, reviewed, history=None, last_edit=None):
+    """Recover authorization from durable GitHub events, not workflow queue slots."""
+    history = pages(f'repos/{repo}/issues/{issue["number"]}/events') if history is None else history
+    relevant = [event for event in history if event.get('event') in ('labeled', 'unlabeled')
+                and event.get('label', {}).get('name') == 'approved']
+    if not relevant or relevant[-1]['event'] != 'labeled':
+        raise ValueError('No active maintainer approval in label history')
+    label = relevant[-1]
+    if str(issue['number']) not in reviewed:
+        # REST's updated_at includes comments and references. Use the actual body-edit
+        # timestamp to ensure a submitter has not replaced an approved form.
+        if last_edit is None:
+            owner, name = repo.split('/')
+            result = api('graphql', 'POST', {
+                'query': 'query($owner:String!,$name:String!,$number:Int!){repository(owner:$owner,name:$name){issue(number:$number){lastEditedAt}}}',
+                'variables': {'owner': owner, 'name': name, 'number': issue['number']}})
+            last_edit = result['data']['repository']['issue']['lastEditedAt'] or ''
+        if last_edit and date(last_edit) >= date(label['created_at']):
+            raise ValueError('Issue was edited at or after approval; review and reapply approved')
+    event = {'action': 'labeled', 'label': {'name': 'approved'},
+             'repository': {'full_name': repo}, 'issue': issue, 'sender': label['actor']}
+    fields, receipt = approval_fields(event, issue, repo, reviewed, check_permission=api)
+    return fields, {**receipt, 'approval_label_at': label['created_at'], 'approval_source': 'label-history'}
+
+
 def assess(issue, readme, receipts, policy, user, now, fetch=website_text, approved=None):
     number = issue['number']
     login = issue['user']['login']
@@ -262,6 +287,19 @@ def assess(issue, readme, receipts, policy, user, now, fetch=website_text, appro
     return item
 
 
+def listing_row(item):
+    escape = lambda value: html.escape(value, quote=False).replace('|', '&#124;')
+    return f'| [{escape(item["name"])}]({item["url"]}) | {escape(item["description"])} |'
+
+
+def close_listed_issue(repo, issue, readme, receipt):
+    if listing_row(receipt) not in readme:
+        raise ValueError('Receipt exists but its listing is absent; do not close the Issue')
+    if issue.get('state', 'open') == 'open':
+        api(f'repos/{repo}/issues/{issue["number"]}', 'PATCH',
+            {'state': 'closed', 'state_reason': 'completed'})
+
+
 def insert(readme, item):
     heading = '### ' + item['category'] + '\n'
     start = readme.index(heading) + len(heading)
@@ -269,8 +307,7 @@ def insert(readme, item):
     end = start + next_heading.start() if next_heading else len(readme)
     section = readme[start:end].rstrip()
     # Input was restricted to plain text; still encode table/HTML metacharacters.
-    escape = lambda value: html.escape(value, quote=False).replace('|', '&#124;')
-    row = f'| [{escape(item["name"])}]({item["url"]}) | {escape(item["description"])} |'
+    row = listing_row(item)
     return readme[:start] + section + '\n' + row + '\n\n' + readme[end:]
 
 
@@ -280,12 +317,13 @@ def run(args):
     readme = (ROOT / 'README.md').read_text()
     now = datetime.now(timezone.utc)
     approval_event = json.loads(Path(args.approval_event).read_text()) if getattr(args, 'approval_event', None) else None
-    reviewed = json.loads((ROOT / '.github/directory/reviewed-entries.json').read_text()) if approval_event else {}
+    approved_queue = getattr(args, 'approved_queue', False)
+    reviewed = json.loads((ROOT / '.github/directory/reviewed-entries.json').read_text()) if approval_event or approved_queue else {}
     if args.apply and not policy['enabled']:
         raise ValueError('Automatic writing is disabled by policy')
     issues = json.loads(Path(args.fixtures).read_text()) if args.fixtures else (
         [api(f'repos/{args.repo}/issues/{args.issue}')] if args.issue else
-        pages(f'repos/{args.repo}/issues?state=open&sort=created&direction=asc'))
+        pages(f'repos/{args.repo}/issues?state=open&sort=created&direction=asc' + ('&labels=approved' if approved_queue else '')))
     class Report(list):
         def append(self, value):
             super().append(value)
@@ -296,12 +334,16 @@ def run(args):
         if issue.get('pull_request'):
             continue
         number = issue['number']
-        if any(r['issue'] == number for r in receipts):
+        receipt = next((r for r in receipts if r['issue'] == number), None)
+        if receipt:
+            if args.apply:
+                close_listed_issue(args.repo, issue, readme, receipt)
             report.append({'issue': number, 'status': 'already_processed'})
             continue
         try:
             # Parse before requesting submitter data; malformed submissions need no network access.
-            approved = approval_fields(approval_event, issue, args.repo, reviewed) if approval_event else None
+            approved = (approval_fields(approval_event, issue, args.repo, reviewed) if approval_event else
+                        queued_approval(issue, args.repo, reviewed) if approved_queue else None)
             if not approved:
                 parse(issue.get('body', ''))
             user = {} if approved else api(f'users/{issue["user"]["login"]}')
@@ -341,7 +383,9 @@ def run(args):
                 'sha': sha, 'merge_method': 'squash'})
             if not merged.get('merged'):
                 raise ValueError('Branch protection or merge requirements need manual review')
-            # No automatic public comments: closing is handled by the merged PR's Closes reference.
+            # Explicit close also works when GitHub does not process bot-merged
+            # closing keywords. A committed receipt makes retries idempotent.
+            close_listed_issue(args.repo, issue, proposed, item)
             report.append({'issue': number, 'status': 'merged', 'pr': pr['html_url']})
             # Re-read remote base after each merge. Never overwrite a concurrent maintainer change.
             subprocess.run(['git', 'fetch', 'origin', args.base], cwd=ROOT, check=True)
@@ -363,6 +407,7 @@ if __name__ == '__main__':
     parser.add_argument('--issue', type=int)
     parser.add_argument('--fixtures')
     parser.add_argument('--approval-event', help='Trusted GitHub approved-label webhook file')
+    parser.add_argument('--approved-queue', action='store_true', help='Retry active maintainer approvals from durable Issue events')
     parser.add_argument('--report', default='intake-report.json')
     parser.add_argument('--apply', action='store_true')
     run(parser.parse_args())
