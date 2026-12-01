@@ -1,0 +1,8 @@
+{
+  "enabled": false,
+  "minimum_account_days": 90,
+  "per_account_days": 7,
+  "daily_limit": 3,
+  "blocked_domains": [],
+  "blocked_users": []
+}

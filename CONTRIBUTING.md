@@ -25,3 +25,71 @@ You do not need to provide traffic numbers, personal testing, or a comparison wi
 ## Corrections
 
 For a broken link, outdated claim, or removal request, open an issue and include the relevant listing. Product owners may request factual corrections.
+
+## Automated intake and advertising controls
+
+Automation uses the existing English Issue form. A submission can qualify only
+when all of these checks pass:
+
+- Account is at least 90 days old; at most one automatic inclusion per account
+  in a rolling seven-day period, and three total per UTC calendar day.
+- The registered domain is not already listed or blocked. Subdomains, language
+  pages and URL paths do not create additional listings (private hosting domains
+  such as github.io are treated per tenant).
+- Direct HTTPS official URLs, no referral/tracking parameters, no credentials,
+  no unusual ports, no local or reserved network destinations. Redirects must
+  stay on the same registered domain. Each connection pins a verified public IP.
+- A recognized category, disclosed relationship, and a 35–200 character plain
+  English description. Promotional wording, multiple sentences, HTML, Markdown,
+  and unsupported numerical advertising claims require manual editing.
+- The official page contains the tool name and supports at least 70% of the
+  significant description words. This is a conservative text-overlap heuristic,
+  not proof of quality, factual accuracy, or independent endorsement.
+
+Owner submissions are allowed. Paid promotions, new accounts, nonstandard or
+non-English forms, inaccessible websites and uncertain descriptions remain open
+for manual review. They are not automatically rejected or commented on.
+Passing these checks cannot eliminate disguised advertising. Maintainers can
+remove any listing and add its domain or account to the policy's block lists.
+
+### Preview and enable
+
+The policy starts with `enabled: false` in `.github/directory/policy.json`.
+New and edited Issues therefore produce reports without writing listings.
+Open **Actions → Tool intake → Run workflow**, leave **apply** unchecked, and
+download the `intake-report` artifact to preview all open recommendations.
+Reports identify each Issue and the reason it needs review. No Issue text is
+ever executed as code or shell commands; verification does not use an LLM.
+
+After reviewing the preview, set `enabled` to `true` via a reviewed commit.
+New/edited Issues can then qualify automatically. To process existing Issues,
+run the workflow with **apply** checked. The workflow creates one PR per eligible
+Issue and merges only that exact commit after its own checks. Repository branch
+protection is respected: required external checks or reviews may leave the PR
+waiting. An edited Issue during processing also leaves its PR for manual review.
+
+Enable **Settings → Actions → General → Workflow permissions → Allow GitHub
+Actions to create and approve pull requests**. The workflow requests contents and
+pull-request write permissions, but never approves its own PR. It does not need
+a personal access token or the repository's Allow auto-merge feature. All checks
+are run in the originating workflow instead of relying on bot-triggered PR CI.
+
+Merged PRs close their source Issue using `Closes #N`. No automated comments
+are posted. `.github/directory/receipts.json` records the source, submitter,
+disclosed relationship and inclusion time for deduplication, quotas and removal.
+If a branch or PR already exists, resolve it manually before retrying that Issue.
+If the policy is disabled again, subsequent intake runs return to preview mode.
+
+Local validation:
+
+```sh
+python3 -m venv .venv
+.venv/bin/pip install -r scripts/intake-requirements.txt
+.venv/bin/python -m unittest discover -s scripts -p 'test_*.py' -v
+gh auth status
+.venv/bin/python scripts/tool_intake.py --repo laofa668/ai-tools-directory
+```
+
+The local command above is read-only. Add `--issue NUMBER` to preview one Issue.
+Only `--apply`, combined with the enabled policy, permits repository writes.
+Keep all runtime artifacts outside tracked files or in ignored intake-report.json.

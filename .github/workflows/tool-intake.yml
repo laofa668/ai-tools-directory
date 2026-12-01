@@ -1,0 +1,64 @@
+name: Tool intake
+
+on:
+  issues:
+    types: [opened, edited, reopened]
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: Write eligible entries (leave false to preview all open Issues)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: directory-intake
+  cancel-in-progress: false
+
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install -r scripts/intake-requirements.txt
+      - run: python -m unittest discover -s scripts -p 'test_*.py' -v
+      - name: Configure commit identity
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+      - name: Check recommendations
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          EVENT_NAME: ${{ github.event_name }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          APPLY: ${{ inputs.apply }}
+        run: |
+          args=(--repo "$REPO")
+          if [[ "$EVENT_NAME" == issues ]]; then
+            args+=(--issue "$ISSUE_NUMBER")
+          fi
+          enabled=$(python -c 'import json; print(str(json.load(open(".github/directory/policy.json"))["enabled"]).lower())')
+          if [[ "$enabled" == true && ( "$EVENT_NAME" == issues || "$APPLY" == true ) ]]; then
+            args+=(--apply)
+          fi
+          python scripts/tool_intake.py "${args[@]}"
+      - name: Save review report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: intake-report
+          path: intake-report.json
+          if-no-files-found: ignore
