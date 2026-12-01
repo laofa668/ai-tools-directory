@@ -29,6 +29,7 @@ A community-curated AI tools directory organized by task. Find tools for video, 
 | [RaceCut](https://racecut.app) | Syncs songs to animated marble-race videos. |
 | [7ART](https://7art.ai) | Creates scripts, characters and scenes for short drama series. |
 | [Kavel](https://kavel.ai) | Offers AI video and image generation. |
+| [MAGI 2 AI Video Generator](https://magi-2.pro/) | Generates AI videos from text prompts or images. |
 
 ### Audio & voice
 
