@@ -112,6 +112,7 @@ A community-curated AI tools directory organized by task. Find tools for video, 
 | [Doop](https://doop.design) | Lets AI agents collaborate on a shared design canvas. |
 | [BlueDoAI](https://www.bluedoai.com/tools/) | Provides a Windows desktop assistant for multi-step tasks with configurable AI models. |
 | [Sandscale](https://sandscale.dev/) | Gives each coding agent (Claude Code, Codex, Cursor) its own Firecracker microVM. |
+| [agent-qa](https://vostride.com/docs/agent-qa) | Tests web and mobile apps using natural-language instructions and recorded run evidence. |
 
 ### Productivity & education
 
