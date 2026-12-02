@@ -73,5 +73,22 @@
     "approval_label_at": "2026-12-01T02:13:25Z",
     "approval_source": "label-history",
     "review_source": "https://artgen.net/en/tools/image-to-pixel-art"
+  },
+  {
+    "issue": 5,
+    "author": "pranshuchittora",
+    "domain": "vostride.com",
+    "url": "https://vostride.com/docs/agent-qa",
+    "name": "agent-qa",
+    "description": "Tests web and mobile apps using natural-language instructions and recorded run evidence.",
+    "category": "AI agents & workflows",
+    "relationship": "Owner or employee",
+    "accepted_at": "2026-12-02T10:42:51.694550+00:00",
+    "approved_by": "laofa668",
+    "approval_body_sha256": "e7a83f7a3e80ab3b71a87ffa82041a79584f846907c3488fdc89fb8db571afe2",
+    "approval_updated_at": "2026-12-01T02:13:30Z",
+    "approval_label_at": "2026-12-01T02:13:29Z",
+    "approval_source": "label-history",
+    "review_source": "https://vostride.com/docs/agent-qa"
   }
 ]
