@@ -110,6 +110,7 @@ A community-curated AI tools directory organized by task. Find tools for video, 
 | [Scoopie](https://scoopie.ai) | Answers questions over local files with citations while keeping originals on-device. |
 | [Doop](https://doop.design) | Lets AI agents collaborate on a shared design canvas. |
 | [BlueDoAI](https://www.bluedoai.com/tools/) | Provides a Windows desktop assistant for multi-step tasks with configurable AI models. |
+| [Sandscale](https://sandscale.dev/) | Gives each coding agent (Claude Code, Codex, Cursor) its own Firecracker microVM. |
 
 ### Productivity & education
 
