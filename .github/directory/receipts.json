@@ -56,5 +56,22 @@
     "category": "AI agents & workflows",
     "relationship": "Owner or employee",
     "accepted_at": "2026-12-02T10:42:41.576009+00:00"
+  },
+  {
+    "issue": 3,
+    "author": "ziyu",
+    "domain": "artgen.net",
+    "url": "https://artgen.net/en/tools/image-to-pixel-art",
+    "name": "Artgen",
+    "description": "Offers AI image generation alongside fixed-effect photo conversion tools.",
+    "category": "Image & design",
+    "relationship": "Not disclosed in original submission; requires maintainer approval",
+    "accepted_at": "2026-12-02T10:42:51.694550+00:00",
+    "approved_by": "laofa668",
+    "approval_body_sha256": "e954a9b9e189469148b2d211215a6f2a94b8835de50eeb229e60f82c613aa3e6",
+    "approval_updated_at": "2026-12-01T02:13:25Z",
+    "approval_label_at": "2026-12-01T02:13:25Z",
+    "approval_source": "label-history",
+    "review_source": "https://artgen.net/en/tools/image-to-pixel-art"
   }
 ]

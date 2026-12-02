@@ -68,6 +68,7 @@ A community-curated AI tools directory organized by task. Find tools for video, 
 | [SciFigure AI](https://scifigure.org) | Creates scientific diagrams and research figures. |
 | [Lookora](https://lookora.app) | Shows AI virtual try-ons using a person's photo. |
 | [MangaTranslate](https://www.mangatranslate.com/ko/ai-manga-translator/) | Recognizes and translates text in manga images to produce translated image pages. |
+| [Artgen](https://artgen.net/en/tools/image-to-pixel-art) | Offers AI image generation alongside fixed-effect photo conversion tools. |
 
 ### 3D & game creation
 
