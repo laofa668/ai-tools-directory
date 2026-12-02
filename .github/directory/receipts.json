@@ -45,5 +45,16 @@
     "approval_label_at": "2026-12-01T02:13:23Z",
     "approval_source": "label-history",
     "review_source": "https://www.bluedoai.com/tools/"
+  },
+  {
+    "issue": 21,
+    "author": "sanjay-senthilkumar01",
+    "domain": "sandscale.dev",
+    "url": "https://sandscale.dev/",
+    "name": "Sandscale",
+    "description": "Gives each coding agent (Claude Code, Codex, Cursor) its own Firecracker microVM.",
+    "category": "AI agents & workflows",
+    "relationship": "Owner or employee",
+    "accepted_at": "2026-12-02T10:42:41.576009+00:00"
   }
 ]
