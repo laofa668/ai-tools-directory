@@ -107,5 +107,22 @@
     "approval_label_at": "2026-12-01T02:13:31Z",
     "approval_source": "label-history",
     "review_source": "https://tryreelai.com/"
+  },
+  {
+    "issue": 8,
+    "author": "BlueSkyID666",
+    "domain": "orkas.ai",
+    "url": "https://orkas.ai/agents/commander/",
+    "name": "Orkas",
+    "description": "Coordinates specialist AI agents to plan and complete multi-step tasks.",
+    "category": "AI agents & workflows",
+    "relationship": "Affiliate or paid promoter; disclosed",
+    "accepted_at": "2026-12-04T01:13:43.340387+00:00",
+    "approved_by": "laofa668",
+    "approval_body_sha256": "fa0af998ed0e9a1936988e9ee8ff9d930c26f5d23481c34fc7c33722f7179541",
+    "approval_updated_at": "2026-12-01T02:13:34Z",
+    "approval_label_at": "2026-12-01T02:13:33Z",
+    "approval_source": "label-history",
+    "review_source": "https://orkas.ai/agents/commander/"
   }
 ]
