@@ -90,5 +90,22 @@
     "approval_label_at": "2026-12-01T02:13:29Z",
     "approval_source": "label-history",
     "review_source": "https://vostride.com/docs/agent-qa"
+  },
+  {
+    "issue": 6,
+    "author": "voyageinai",
+    "domain": "tryreelai.com",
+    "url": "https://tryreelai.com/",
+    "name": "ReelAI",
+    "description": "Creates short AI videos from photos or text using preset effects.",
+    "category": "Video creation",
+    "relationship": "Product-affiliated submission; disclosed",
+    "accepted_at": "2026-12-04T01:13:43.340387+00:00",
+    "approved_by": "laofa668",
+    "approval_body_sha256": "e820109c32477850f3e71821c7786674c4d6187237c536c65f6d4de78bffc786",
+    "approval_updated_at": "2026-12-01T02:13:32Z",
+    "approval_label_at": "2026-12-01T02:13:31Z",
+    "approval_source": "label-history",
+    "review_source": "https://tryreelai.com/"
   }
 ]

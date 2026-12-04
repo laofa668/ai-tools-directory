@@ -30,6 +30,7 @@ A community-curated AI tools directory organized by task. Find tools for video, 
 | [7ART](https://7art.ai) | Creates scripts, characters and scenes for short drama series. |
 | [Kavel](https://kavel.ai) | Offers AI video and image generation. |
 | [MAGI 2 AI Video Generator](https://magi-2.pro/) | Generates AI videos from text prompts or images. |
+| [ReelAI](https://tryreelai.com/) | Creates short AI videos from photos or text using preset effects. |
 
 ### Audio & voice
 
