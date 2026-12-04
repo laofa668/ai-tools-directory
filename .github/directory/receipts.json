@@ -124,5 +124,22 @@
     "approval_label_at": "2026-12-01T02:13:33Z",
     "approval_source": "label-history",
     "review_source": "https://orkas.ai/agents/commander/"
+  },
+  {
+    "issue": 9,
+    "author": "Berry-hcy",
+    "domain": "aiedittextinimage.com",
+    "url": "https://aiedittextinimage.com/",
+    "name": "Reletter",
+    "description": "Edits text in screenshots, menus and product photos with OCR and AI redraw options.",
+    "category": "Image & design",
+    "relationship": "Owner or employee",
+    "accepted_at": "2026-12-04T01:13:43.340387+00:00",
+    "approved_by": "laofa668",
+    "approval_body_sha256": "aede6ac8c8d6667dfcbec2c812d2a58b80ba97969b28815485acfbb8178d825e",
+    "approval_updated_at": "2026-12-01T02:13:36Z",
+    "approval_label_at": "2026-12-01T02:13:36Z",
+    "approval_source": "label-history",
+    "review_source": "https://aiedittextinimage.com/"
   }
 ]
