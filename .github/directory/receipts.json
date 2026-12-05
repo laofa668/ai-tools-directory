@@ -141,5 +141,22 @@
     "approval_label_at": "2026-12-01T02:13:36Z",
     "approval_source": "label-history",
     "review_source": "https://aiedittextinimage.com/"
+  },
+  {
+    "issue": 10,
+    "author": "lamama9",
+    "domain": "google.com",
+    "url": "https://chromewebstore.google.com/detail/cdkihfdcmchokmfbpeglffiiknmmjdcj",
+    "name": "ChatSequel",
+    "description": "Sends timed follow-up messages and prepares conversation handoff summaries for ChatGPT.",
+    "category": "Productivity & education",
+    "relationship": "Owner or employee",
+    "accepted_at": "2026-12-05T08:02:11.235731+00:00",
+    "approved_by": "laofa668",
+    "approval_body_sha256": "fa863a5625318514c13277f02513abebc8a17a7ab23a799a4fa07a11b0562cc4",
+    "approval_updated_at": "2026-12-01T02:13:38Z",
+    "approval_label_at": "2026-12-01T02:13:38Z",
+    "approval_source": "label-history",
+    "review_source": "https://chromewebstore.google.com/detail/cdkihfdcmchokmfbpeglffiiknmmjdcj"
   }
 ]

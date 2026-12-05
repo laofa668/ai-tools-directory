@@ -128,6 +128,7 @@ A community-curated AI tools directory organized by task. Find tools for video, 
 | [Vunote](https://vunote.so) | Turns YouTube videos into notes and summaries. |
 | [Darwinity](https://darwinity.com) | Turns lectures, PDFs and videos into study notes and quizzes. |
 | [Recastia](https://recastia.com) | Converts PDFs into videos, slides, flipbooks and websites. |
+| [ChatSequel](https://chromewebstore.google.com/detail/cdkihfdcmchokmfbpeglffiiknmmjdcj) | Sends timed follow-up messages and prepares conversation handoff summaries for ChatGPT. |
 
 ### Marketing & social
 
