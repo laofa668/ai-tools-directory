@@ -71,6 +71,7 @@ A community-curated AI tools directory organized by task. Find tools for video, 
 | [MangaTranslate](https://www.mangatranslate.com/ko/ai-manga-translator/) | Recognizes and translates text in manga images to produce translated image pages. |
 | [Artgen](https://artgen.net/en/tools/image-to-pixel-art) | Offers AI image generation alongside fixed-effect photo conversion tools. |
 | [Reletter](https://aiedittextinimage.com/) | Edits text in screenshots, menus and product photos with OCR and AI redraw options. |
+| [BeardStyles](https://beardstyles.org/) | Preview beard and mustache styles on a selfie before growing or trimming facial hair. |
 
 ### 3D & game creation
 

@@ -158,5 +158,16 @@
     "approval_label_at": "2026-12-01T02:13:38Z",
     "approval_source": "label-history",
     "review_source": "https://chromewebstore.google.com/detail/cdkihfdcmchokmfbpeglffiiknmmjdcj"
+  },
+  {
+    "issue": 30,
+    "author": "zhangxingmao",
+    "domain": "beardstyles.org",
+    "url": "https://beardstyles.org/",
+    "name": "BeardStyles",
+    "description": "Preview beard and mustache styles on a selfie before growing or trimming facial hair.",
+    "category": "Image & design",
+    "relationship": "Owner or employee",
+    "accepted_at": "2026-12-05T18:05:08.337157+00:00"
   }
 ]
