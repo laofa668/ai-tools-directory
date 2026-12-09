@@ -117,6 +117,7 @@ A community-curated AI tools directory organized by task. Find tools for video, 
 | [Sandscale](https://sandscale.dev/) | Gives each coding agent (Claude Code, Codex, Cursor) its own Firecracker microVM. |
 | [agent-qa](https://vostride.com/docs/agent-qa) | Tests web and mobile apps using natural-language instructions and recorded run evidence. |
 | [Orkas](https://orkas.ai/agents/commander/) | Coordinates specialist AI agents to plan and complete multi-step tasks. |
+| [System One API](https://system-one.dev/en/api) | Provides AI classification, scoring and structured decision APIs. |
 
 ### Productivity & education
 

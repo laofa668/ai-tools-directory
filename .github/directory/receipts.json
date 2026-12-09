@@ -169,5 +169,22 @@
     "category": "Image & design",
     "relationship": "Owner or employee",
     "accepted_at": "2026-12-05T18:05:08.337157+00:00"
+  },
+  {
+    "issue": 4,
+    "author": "ziyu",
+    "domain": "system-one.dev",
+    "url": "https://system-one.dev/en/api",
+    "name": "System One API",
+    "description": "Provides AI classification, scoring and structured decision APIs.",
+    "category": "AI agents & workflows",
+    "relationship": "Not disclosed in original submission; requires maintainer approval",
+    "accepted_at": "2026-12-09T11:41:17.820977+00:00",
+    "approved_by": "laofa668",
+    "approval_body_sha256": "cfeb7ae35af7aa8b715d2fb4cd050df470880eda01d597846cb86a51e7dff85a",
+    "approval_updated_at": "2026-12-01T02:13:27Z",
+    "approval_label_at": "2026-12-01T02:13:27Z",
+    "approval_source": "label-history",
+    "review_source": "https://system-one.dev/en/api"
   }
 ]
