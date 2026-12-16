@@ -186,5 +186,16 @@
     "approval_label_at": "2026-12-01T02:13:27Z",
     "approval_source": "label-history",
     "review_source": "https://system-one.dev/en/api"
+  },
+  {
+    "issue": 34,
+    "author": "pluginmd",
+    "domain": "github.com",
+    "url": "https://github.com/healthvietnam/healthvietnam.com",
+    "name": "Health Vietnam",
+    "description": "Provides clinical and nutrition calculators, reusable AI agent skills, and a remote MCP server for multilingual public health research.",
+    "category": "AI agents & workflows",
+    "relationship": "Owner or employee",
+    "accepted_at": "2026-12-16T20:46:10.083233+00:00"
   }
 ]
