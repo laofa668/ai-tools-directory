@@ -31,6 +31,7 @@ A community-curated AI tools directory organized by task. Find tools for video, 
 | [Kavel](https://kavel.ai) | Offers AI video and image generation. |
 | [MAGI 2 AI Video Generator](https://magi-2.pro/) | Generates AI videos from text prompts or images. |
 | [ReelAI](https://tryreelai.com/) | Creates short AI videos from photos or text using preset effects. |
+| [SpokesX](https://www.spokesx.com/) | Creates AI spokesperson and marketing videos in a workspace with reusable virtual actors, script generation, prompt creation, and browser planning tools. |
 
 ### Audio & voice
 

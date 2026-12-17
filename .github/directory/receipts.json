@@ -197,5 +197,16 @@
     "category": "AI agents & workflows",
     "relationship": "Owner or employee",
     "accepted_at": "2026-12-16T20:46:10.083233+00:00"
+  },
+  {
+    "issue": 36,
+    "author": "LanternW",
+    "domain": "spokesx.com",
+    "url": "https://www.spokesx.com/",
+    "name": "SpokesX",
+    "description": "Creates AI spokesperson and marketing videos in a workspace with reusable virtual actors, script generation, prompt creation, and browser planning tools.",
+    "category": "Video creation",
+    "relationship": "Owner or employee",
+    "accepted_at": "2026-12-17T23:18:08.106784+00:00"
   }
 ]
