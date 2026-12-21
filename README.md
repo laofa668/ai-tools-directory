@@ -64,6 +64,7 @@ A community-curated AI tools directory organized by task. Find tools for video, 
 | [Jewelry Studio](https://jewelry-studio.ai) | Creates jewelry visuals from text or sketches. |
 | [PaperFig](https://paperfig.io) | Turns research data and ideas into scientific figures. |
 | [Catalog Pro](https://catalogpro.app) | Creates product and clothing model photos. |
+| [Ace Data Cloud Studio](https://studio.acedata.cloud/) | Edits product photos from a reference image and a text prompt in a browser workspace. |
 | [Makify AI](https://makifyai.com) | Generates and edits images from prompts. |
 | [Koloring](https://koloring.ai) | Offers printable coloring pages and an AI page generator. |
 | [FloorAI](https://floorai.ai) | Redraws sketches, photos or PDFs as editable floor plans. |
