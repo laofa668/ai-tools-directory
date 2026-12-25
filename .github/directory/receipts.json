@@ -208,5 +208,20 @@
     "category": "Video creation",
     "relationship": "Owner or employee",
     "accepted_at": "2026-12-17T23:18:08.106784+00:00"
+  },
+  {
+    "issue": 28,
+    "author": "akii-technologies",
+    "domain": "deedarc.com",
+    "url": "https://deedarc.com/security/",
+    "name": "DeedArc Case Assistant",
+    "description": "Search files attached to a signed-in UK bridging finance case and open the quoted passage to check an answer.",
+    "category": "AI agents & workflows",
+    "relationship": "Owner or employee",
+    "accepted_at": "2026-12-25T06:04:19.235223+00:00",
+    "approved_by": "laofa668",
+    "approval_body_sha256": "586aea5b7b39ed7db03b3bac8f48f5cf587b81f56731e0ec40a80ad40034f651",
+    "approval_updated_at": "2026-12-25T06:03:54Z",
+    "review_source": "https://deedarc.com/security/"
   }
 ]

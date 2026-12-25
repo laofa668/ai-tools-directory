@@ -121,6 +121,7 @@ A community-curated AI tools directory organized by task. Find tools for video, 
 | [Orkas](https://orkas.ai/agents/commander/) | Coordinates specialist AI agents to plan and complete multi-step tasks. |
 | [System One API](https://system-one.dev/en/api) | Provides AI classification, scoring and structured decision APIs. |
 | [Health Vietnam](https://github.com/healthvietnam/healthvietnam.com) | Provides clinical and nutrition calculators, reusable AI agent skills, and a remote MCP server for multilingual public health research. |
+| [DeedArc Case Assistant](https://deedarc.com/security/) | Search files attached to a signed-in UK bridging finance case and open the quoted passage to check an answer. |
 
 ### Productivity & education
 
