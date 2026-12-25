@@ -8,6 +8,7 @@ A community-curated AI tools directory organized by task. Find tools for video, 
 
 | Tool | What it does |
 | --- | --- |
+| [Seedance 3.0 AI Video Generator](https://seedance3.cc/) | Generates watermark-free AI videos with native audio from text prompts or images across Seedance 2.6 and multi-model workflows. |
 | [Medux](https://medux.io) | Provides lip sync and image-to-video tools for AI agents. |
 | [TubeTube](https://tubetube.io) | Turns lyrics or stories into videos. |
 | [LumiClip](https://lumiclip.ai) | Clips and captions long videos for short-form platforms. |
