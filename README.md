@@ -148,6 +148,7 @@ A community-curated AI tools directory organized by task. Find tools for video, 
 | [Overrank](https://overrank.ai) | Creates and publishes search-focused articles. |
 | [Siml](https://getsiml.com) | Creates ads and estimates their likely performance. |
 | [Ootto](https://ootto.ai) | Plans and creates Instagram Reels from a business website. |
+| [Improvado AI Agent](https://improvado.io/products/ai-agent) | Analyzes connected marketing data and turns campaign findings into charts and reports. |
 
 ## Suggest a tool
 
