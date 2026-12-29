@@ -223,5 +223,16 @@
     "approval_body_sha256": "586aea5b7b39ed7db03b3bac8f48f5cf587b81f56731e0ec40a80ad40034f651",
     "approval_updated_at": "2026-12-25T06:03:54Z",
     "review_source": "https://deedarc.com/security/"
+  },
+  {
+    "issue": 50,
+    "author": "princehuang",
+    "domain": "imgai.ai",
+    "url": "https://imgai.ai/image-to-video",
+    "name": "ImgAI",
+    "description": "Turn a still image into a moving clip and add a second image to guide the ending.",
+    "category": "Video creation",
+    "relationship": "Owner or employee",
+    "accepted_at": "2026-12-29T11:02:05.677335+00:00"
   }
 ]
