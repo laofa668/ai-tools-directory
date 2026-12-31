@@ -234,5 +234,16 @@
     "category": "Video creation",
     "relationship": "Owner or employee",
     "accepted_at": "2026-12-29T11:02:05.677335+00:00"
+  },
+  {
+    "issue": 54,
+    "author": "robertkeus",
+    "domain": "altworthy.com",
+    "url": "https://altworthy.com/agents",
+    "name": "Altworthy",
+    "description": "Use the MCP server to find alternatives to Gmail and compare up to four products by owner, country, price and licence.",
+    "category": "AI agents & workflows",
+    "relationship": "Owner or employee",
+    "accepted_at": "2026-12-31T09:00:01.703359+00:00"
   }
 ]
