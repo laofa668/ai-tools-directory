@@ -124,6 +124,7 @@ A community-curated AI tools directory organized by task. Find tools for video, 
 | [Health Vietnam](https://github.com/healthvietnam/healthvietnam.com) | Provides clinical and nutrition calculators, reusable AI agent skills, and a remote MCP server for multilingual public health research. |
 | [DeedArc Case Assistant](https://deedarc.com/security/) | Search files attached to a signed-in UK bridging finance case and open the quoted passage to check an answer. |
 | [Altworthy](https://altworthy.com/agents) | Use the MCP server to find alternatives to Gmail and compare up to four products by owner, country, price and licence. |
+| [Gradually AI Benchmarks](https://mcp.gradually.ai/) | Ask an AI assistant to compare the Gradually Meta-Score of language models for coding and see how they rank overall. |
 
 ### Productivity & education
 
