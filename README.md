@@ -106,6 +106,7 @@ A community-curated AI tools directory organized by task. Find tools for video, 
 | [ChatGBot](https://chatgbot.ai) | Chats with GPT, Claude and open-source models in one interface. |
 | [Whispy](https://whispy.ai) | Offers character chats and interactive romance stories. |
 | [Whizi](https://whizi.io/) | Combines multiple AI chat models with document conversations and image generation. |
+| [Seb AI](https://sebaioffical.lovable.app) | Free AI chat assistant by Seb AI Inc with free S1 Mini, S1, S1 Pro, S2, Coder and S3 models, no sign-up needed, plus premium S4/S4.1, Seb AI Studio and an API. |
 
 ### AI agents & workflows
 
