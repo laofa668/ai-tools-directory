@@ -34,6 +34,7 @@ A community-curated AI tools directory organized by task. Find tools for video, 
 | [ReelAI](https://tryreelai.com/) | Creates short AI videos from photos or text using preset effects. |
 | [SpokesX](https://www.spokesx.com/) | Creates AI spokesperson and marketing videos in a workspace with reusable virtual actors, script generation, prompt creation, and browser planning tools. |
 | [ImgAI](https://imgai.ai/image-to-video) | Turn a still image into a moving clip and add a second image to guide the ending. |
+| [GenPlenty](https://genplenty.com/) | Turns an uploaded photo or a generated still into a video using a prompt that describes the motion. |
 
 ### Audio & voice
 
