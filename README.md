@@ -151,6 +151,7 @@ A community-curated AI tools directory organized by task. Find tools for video, 
 | [Overrank](https://overrank.ai) | Creates and publishes search-focused articles. |
 | [Siml](https://getsiml.com) | Creates ads and estimates their likely performance. |
 | [Ootto](https://ootto.ai) | Plans and creates Instagram Reels from a business website. |
+| [BulkPublish](https://www.bulkpublish.com) | Schedules and publishes social media posts to 15 networks, with AI captions and an MCP server for AI agents. |
 
 ## Suggest a tool
 
